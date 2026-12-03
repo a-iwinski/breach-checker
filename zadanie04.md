@@ -17,6 +17,7 @@ Press CTRL+C to quit
 172.18.0.1 - - [12/Nov/2026 15:03:29] "GET /health HTTP/1.1" 200 -
 
 krok 2:
+
 PS C:\Users\Antek\projekt-metody\breach-checker> docker run --rm --network breach-net healthcheck-probe
 backend: OK
 PS C:\Users\Antek\projekt-metody\breach-checker> docker run --rm healthcheck-probe
@@ -34,6 +35,7 @@ odpowiedz: Bez --network kontener trafia do domyślnej sieci bridge, która nie 
 
 
 krok 3:
+
 PS C:\Users\Antek\projekt-metody\breach-checker> docker exec backend sh -c "echo notatka > /tmp/notatka.txt"
 PS C:\Users\Antek\projekt-metody\breach-checker> docker restart backend
 backend
@@ -60,3 +62,8 @@ local     inwentaryzacjasprztuit_db_data
 local     metody-wirtualizacji-projekt-main_db_data
 PS C:\Users\Antek\projekt-metody\breach-checker> docker volume rm breach-dane
 breach-dane
+
+
+/tmp/notatka.txt przetrwał restart, bo leży w warstwie zapisywalnej tego samego kontenera. docker rm kasuje tę warstwę, a nowy kontener dostaje nową, pustą.
+historia.txt przetrwała, bo leży w wolumenie zarządzanym przez Dockera, który istnieje niezależnie od kontenerów.
+Lista wycieków przetrwałaby docker rm, bo to plik na hoście (bind mount), a nie dane z warstwy kontenera.
