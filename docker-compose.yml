@@ -18,7 +18,7 @@ services:
       - /tmp
     environment:
       REDIS_HOST: redis
-      LOG_URL: http://log5001/log
+      LOG_URL: http://log:5001/log
       DB_HOST: db
       DB_NAME: ${POSTGRES_DB}
       DB_USER: ${POSTGRES_USER}
