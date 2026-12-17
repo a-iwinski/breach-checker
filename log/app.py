@@ -1,8 +1,12 @@
 from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, generate_latest
 
 app = Flask(__name__)
+
+# Etykieta tylko "found" - hash_prefix dałby ogromną liczbę szeregów i ujawniał dane z prób
+ATTEMPTS = Counter("log_attempts", "Liczba zarejestrowanych prób sprawdzenia", ["found"])
 
 @app.post("/log")
 def log_attempt():
@@ -14,7 +18,12 @@ def log_attempt():
         "found": bool(data.get("found")),
     }
     print(f"log: {entry}", flush=True)
+    ATTEMPTS.labels(found="true" if entry["found"] else "false").inc()
     return jsonify({"status": "logged"}), 201
+
+@app.get("/metrics")
+def metrics():
+    return generate_latest(), 200, {"Content-Type": CONTENT_TYPE_LATEST}
 
 @app.get("/health")
 def health():
