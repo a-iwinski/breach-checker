@@ -13,6 +13,7 @@ env:
   POSTGRES_DB: breachdb
   POSTGRES_USER: breach
   POSTGRES_PASSWORD: haslo-tylko-dla-ci
+  CACHE_HMAC_KEY: klucz-hmac-tylko-dla-ci
 
 jobs:
   test:
@@ -138,4 +139,3 @@ jobs:
           docker buildx imagetools create -t "$BACKEND:latest" "$BACKEND:$GITHUB_SHA"
           docker buildx imagetools create -t "$FRONTEND:latest" "$FRONTEND:$GITHUB_SHA"
           docker buildx imagetools create -t "$LOG:latest" "$LOG:$GITHUB_SHA"
-    
