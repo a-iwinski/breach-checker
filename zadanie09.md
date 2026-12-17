@@ -30,8 +30,8 @@ PS C:\Users\Antek\projekt-metody\breach-checker> docker compose exec prometheus 
 # HELP log_attempts_total Liczba zarejestrowanych pr├│b sprawdz
 enia
 # TYPE log_attempts_total counter
-log_attempts_total{found="true"} 4.0
-log_attempts_total{found="false"} 4.0
+log_attempts_total{found="true"} 0.0
+log_attempts_total{found="false"} 0.0
 # HELP log_attempts_created Liczba zarejestrowanych pr├│b spraw
 dzenia
 # TYPE log_attempts_created gauge
@@ -111,7 +111,6 @@ backend-1  | check: hash=bc454... cache=niedostępny
 
 ## 4. Zadanie dodatkowe: klucze HMAC w Redisie
 
-Zamiast surowego skrótu SHA-1 backend używa teraz jako klucza w Redisie wartości `HMAC-SHA256` wyliczanej z tajnego klucza przekazywanego zmienną środowiskową `CACHE_HMAC_KEY` (dopisanej do `.env`, `.env.example`, `docker-compose.yml` oraz sekcji `env:` w `.github/workflows/ci.yml`).
 
 Weryfikacja działania cache'a oraz formatu kluczy w Redisie:
 
